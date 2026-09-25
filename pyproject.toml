@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-date-rename"
+version = "0.1.0"
+description = "Organize media files by capture date into a YYYY/YYYY-MM-DD folder tree"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=10.0.0",
+    "pillow-heif>=0.13.0",
+    "timezonefinder>=6.0.0",
+    "tzdata>=2024.1",
+]
+
+[project.scripts]
+media-date-rename = "media_organizer.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.12.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that require real media files in tests/fixtures/ (run with -m integration)",
+]

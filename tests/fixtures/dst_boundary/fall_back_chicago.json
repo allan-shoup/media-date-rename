@@ -1,0 +1,12 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": false,
+  "description": "Photo taken in Chicago shortly after the fall DST transition — should resolve to CST (UTC-6), not CDT (UTC-5)",
+  "media_extension": ".jpg",
+  "expected": {
+    "result": "processed",
+    "timezone": "America/Chicago",
+    "utc_offset_hours": -6,
+    "output_filename": "YYYY-MM-DD_HHhMMmSS.jpg"
+  }
+}

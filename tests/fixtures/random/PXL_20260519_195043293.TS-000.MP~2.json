@@ -1,0 +1,12 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": true,
+  "description": "PXL_20260519_195043293.TS-000.MP~2.jpg - Photo taken by front-facing camera of Pixel 10 Pro with motion pictureand edited to mirror (which stripped out the motion video).",
+  "media_extension": ".jpg",
+  "expected": {
+    "result": "processed",
+    "timezone": "America/Chicago",
+    "utc_offset_hours": -5,
+    "output_filename": "2026-05-19_14h50m38.jpg"
+  }
+}

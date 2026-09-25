@@ -1,0 +1,12 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": false,
+  "description": "DSLR photo without GPS but with OffsetTimeOriginal EXIF field — fill in after adding the media file",
+  "media_extension": ".jpg",
+  "expected": {
+    "result": "processed",
+    "timezone": "UTC+HH:MM (fixed offset — no named timezone)",
+    "utc_offset_hours": 0,
+    "output_filename": "YYYY-MM-DD_HHhMMmSS.jpg"
+  }
+}

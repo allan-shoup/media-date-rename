@@ -1,0 +1,12 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": false,
+  "description": "iPhone photo with GPS, downtown Chicago — fill in after adding the media file",
+  "media_extension": ".jpg",
+  "expected": {
+    "result": "processed",
+    "timezone": "America/Chicago",
+    "utc_offset_hours": -6,
+    "output_filename": "YYYY-MM-DD_HHhMMmSS.jpg"
+  }
+}

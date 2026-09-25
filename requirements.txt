@@ -1,0 +1,9 @@
+# Runtime
+Pillow>=10.0.0
+pillow-heif>=0.13.0     # optional: HEIC/HEIF support
+timezonefinder>=6.0.0   # GPS lat/lon → IANA timezone name
+tzdata>=2024.1          # IANA timezone database (needed on some Linux distros)
+
+# Testing
+pytest>=7.4.0
+pytest-mock>=3.12.0

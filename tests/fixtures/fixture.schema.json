@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "fixture.schema.json",
+  "title": "Integration test fixture",
+  "description": "Sidecar file describing a real media file and what the pipeline should produce from it. Each sidecar lives alongside a media file with the same stem. The sidecar is committed to git; the media file is not. See tests/README.md for the workflow.",
+  "type": "object",
+  "required": ["complete", "description", "media_extension", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "Controls whether the test runs. false = test is skipped (fixture is a placeholder — either the media file has not been added yet, or the expected values have not been filled in). true = test runs and failures are reported. A test also skips automatically when complete is true but the media file is absent from disk; it only fails when the file is present and the pipeline output does not match expected."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable note identifying the fixture. Include: device/camera model, capture location, date or season, and any notable conditions such as a DST transition, missing GPS, or stripped EXIF. Example: 'iPhone 14 photo taken in Paris with GPS, summer 2023 (CEST = UTC+2)'."
+    },
+    "media_extension": {
+      "type": "string",
+      "description": "File extension of the accompanying media file. Must match the extension of the file sitting next to this sidecar.",
+      "enum": [
+        ".jpg", ".jpeg", ".png", ".tiff", ".tif",
+        ".heic", ".heif", ".raw", ".cr2", ".nef", ".arw", ".dng",
+        ".mp4", ".mov", ".avi", ".mkv", ".m4v",
+        ".3gp", ".mts", ".m2ts", ".wmv", ".flv"
+      ]
+    },
+    "expected": {
+      "type": "object",
+      "required": ["result"],
+      "additionalProperties": false,
+      "description": "What the pipeline should produce when it processes the media file.",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": ["processed", "skipped"],
+          "description": "The expected outcome. 'processed' = the file has a usable datetime and should be renamed and copied to the output tree. 'skipped' = the file has no extractable datetime (e.g. all EXIF stripped) and the organizer should record it as skipped rather than raise an error. When result is 'processed' and complete is true, timezone, utc_offset_hours, and output_filename are all required."
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IANA timezone name identifying where the media was captured, e.g. 'America/Chicago' or 'Asia/Tokyo'. Derived from GPS when available; otherwise from OffsetTimeOriginal or the default America/Chicago. Required when complete is true and result is 'processed'."
+        },
+        "utc_offset_hours": {
+          "type": "number",
+          "description": "UTC offset in decimal hours that was in effect at the exact moment of capture, e.g. -6.0 for CST or -5.0 for CDT. This is the DST discriminator — a photo taken in Chicago in July must show -5, not -6. Required when complete is true and result is 'processed'."
+        },
+        "output_filename": {
+          "type": "string",
+          "description": "The filename the organizer should produce, in YYYY-MM-DD_HHhMMmSS.ext format, e.g. '2023-07-14_20h30m00.jpg'. Only the filename is checked, not the full path. Required when complete is true and result is 'processed'."
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "complete": { "const": true },
+      "expected": {
+        "properties": { "result": { "const": "processed" } },
+        "required": ["result"]
+      }
+    },
+    "required": ["complete", "expected"]
+  },
+  "then": {
+    "properties": {
+      "expected": {
+        "required": ["timezone", "utc_offset_hours", "output_filename"],
+        "properties": {
+          "output_filename": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}_\\d{2}h\\d{2}m\\d{2}\\.[a-z0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

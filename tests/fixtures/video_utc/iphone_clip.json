@@ -1,0 +1,12 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": false,
+  "description": "iPhone video — ffprobe returns creation_time in UTC, GPS converts to local time",
+  "media_extension": ".mov",
+  "expected": {
+    "result": "processed",
+    "timezone": "America/Chicago",
+    "utc_offset_hours": -6,
+    "output_filename": "YYYY-MM-DD_HHhMMmSS.mov"
+  }
+}

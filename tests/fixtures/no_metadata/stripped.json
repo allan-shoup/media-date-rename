@@ -1,0 +1,9 @@
+{
+  "$schema": "../fixture.schema.json",
+  "complete": false,
+  "description": "Photo with all EXIF stripped (e.g. after upload/processing) — organizer should skip it",
+  "media_extension": ".jpg",
+  "expected": {
+    "result": "skipped"
+  }
+}
